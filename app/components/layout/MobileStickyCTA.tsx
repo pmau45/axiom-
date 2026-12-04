@@ -15,19 +15,19 @@ interface MobileStickyCTAProps {
 
 /**
  * Fixed bottom bar on mobile: tap-to-call + primary assessment CTA.
- * Hidden from md breakpoint up (desktop uses header/footer CTAs).
+ * Hidden from the lg breakpoint up (the header carries the same actions).
  */
 export default function MobileStickyCTA({ onOpenModal }: MobileStickyCTAProps) {
   return (
     <div
-      className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#050505]/95 backdrop-blur-md border-t-2 border-[#FF5E00] safe-area-pb"
+      className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-brand-black/95 backdrop-blur-md border-t-2 border-brand-orange safe-area-pb"
       role="complementary"
       aria-label="Quick contact actions"
     >
       <div className="grid grid-cols-2 gap-0">
         <a
           href={PHONE_TEL}
-          className="flex items-center justify-center gap-2 py-3.5 px-3 text-[#FF5E00] font-oswald text-sm font-bold uppercase tracking-widest border-r border-[#1A2030] active:bg-[#1A2030] transition-colors"
+          className="flex items-center justify-center gap-2 py-3.5 px-3 text-brand-orange font-oswald text-sm font-bold uppercase tracking-widest border-r border-brand-line active:bg-brand-panel transition-colors"
           aria-label={PHONE_ARIA}
         >
           <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function MobileStickyCTA({ onOpenModal }: MobileStickyCTAProps) {
         <button
           type="button"
           onClick={onOpenModal}
-          className="flex items-center justify-center py-3.5 px-3 text-[#050505] bg-[#FF5E00] font-oswald text-sm font-bold uppercase tracking-widest active:bg-orange-500 transition-colors shadow-[0_0_20px_rgba(255,94,0,0.25)]"
+          className="flex items-center justify-center py-3.5 px-3 text-brand-black bg-brand-orange font-oswald text-sm font-bold uppercase tracking-widest active:bg-orange-500 transition-colors shadow-glow"
           aria-label={PRIMARY_CTA_ARIA}
         >
           {PRIMARY_CTA_LABEL}

@@ -10,7 +10,7 @@ interface ArticleHeroProps {
 
 export default function ArticleHero({ article }: ArticleHeroProps) {
   return (
-    <section className="relative min-h-[60vh] flex items-end justify-center overflow-hidden bg-[#050505]">
+    <section className="relative min-h-[60vh] flex items-end justify-center overflow-hidden bg-brand-black">
       {/* Parallax Image */}
       <motion.div
         initial={{ scale: 1.1 }}
@@ -29,7 +29,7 @@ export default function ArticleHero({ article }: ArticleHeroProps) {
       </motion.div>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/50 to-transparent" />
 
       {/* Content */}
       <motion.div
@@ -40,7 +40,7 @@ export default function ArticleHero({ article }: ArticleHeroProps) {
       >
         {/* Category */}
         <div className="mb-4 inline-block">
-          <span className="text-xs font-oswald uppercase tracking-widest text-[#FF5E00]">
+          <span className="text-xs font-oswald uppercase tracking-widest text-brand-orange">
             {article.category}
           </span>
         </div>
@@ -51,11 +51,11 @@ export default function ArticleHero({ article }: ArticleHeroProps) {
         </h1>
 
         {/* Meta */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-[#C5C6C7]">
+        <div className="flex flex-wrap items-center justify-center gap-6 text-brand-text">
           <span className="text-sm">{article.author}</span>
-          <span className="w-1 h-1 bg-[#7C8D68] rounded-full" />
+          <span className="w-1 h-1 bg-brand-olive rounded-full" />
           <span className="text-sm">{new Date(article.date).toLocaleDateString()}</span>
-          <span className="w-1 h-1 bg-[#7C8D68] rounded-full" />
+          <span className="w-1 h-1 bg-brand-olive rounded-full" />
           <span className="text-sm">{article.readTime} min read</span>
         </div>
       </motion.div>

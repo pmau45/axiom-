@@ -25,7 +25,7 @@ const programs = [
     Icon: Home,
     title: 'In-Home Dog Training',
     href: '/services/in-home-dog-training',
-    color: '#FF5E00',
+    color: 'var(--color-orange)',
     best: ['Behavior issues in the home environment', 'Owners who want to be hands-on', 'Dogs that do better in familiar surroundings'],
     body: 'We come to you. Training happens in the environment where problems actually occur — your home, your yard, your neighborhood.',
   },
@@ -33,7 +33,7 @@ const programs = [
     Icon: Calendar,
     title: 'Board & Train',
     href: '/services/board-and-train',
-    color: '#7C8D68',
+    color: 'var(--color-olive)',
     best: ['Busy owners who need fast results', 'Severe behavior issues requiring full immersion', 'Dogs that need constant structure to reset'],
     body: 'Your dog stays with us for a structured training block. We build the foundation; you learn the handoff.',
   },
@@ -41,7 +41,7 @@ const programs = [
     Icon: Users,
     title: 'Group Classes',
     href: '/services/group-classes',
-    color: '#5B8FA8',
+    color: 'var(--color-blue)',
     best: ['Socialization around controlled distractions', 'Owners who benefit from coached repetition', 'Dogs that have basic foundations in place'],
     body: 'Practice in a structured group environment with guided coaching. Real distractions, real progress.',
   },
@@ -121,12 +121,12 @@ export default function ServicesPage() {
       <JsonLd data={pageJsonLd} />
       {/* ── Hero ──────────────────────────────────────── */}
       <section
-        className="relative min-h-[60vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-b from-[#1A2030]/20 to-[#050505]"
+        className="relative min-h-[60vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-b from-brand-panel/20 to-brand-black"
         aria-labelledby="services-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
         <div className="max-w-5xl mx-auto px-4 relative z-10 text-center">
-          <p className="text-[#C5C6C7] font-bold tracking-[0.2em] uppercase text-sm border border-[#1A2030] px-4 py-1 bg-[#050505]/80 shadow-md inline-block mb-8">
+          <p className="text-brand-text font-bold tracking-[0.2em] uppercase text-sm border border-brand-line px-4 py-1 bg-brand-black/80 shadow-md inline-block mb-8">
             Jacksonville, FL
           </p>
           <h1
@@ -134,9 +134,9 @@ export default function ServicesPage() {
             className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tight leading-[1] mb-6 text-white drop-shadow-2xl"
           >
             Dog Training Services in{' '}
-            <span className="text-[#FF5E00]">Jacksonville</span>
+            <span className="text-brand-orange">Jacksonville</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             Three training formats. One system. We match the program to the dog, the behavior,
             and your lifestyle — so results actually stick.
           </p>
@@ -145,18 +145,18 @@ export default function ServicesPage() {
 
       {/* ── Program Selector ──────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="programs-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2
               id="programs-heading"
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
             >
               Choose Your Path
             </h2>
-            <p className="text-[#C5C6C7] text-lg leading-relaxed">
+            <p className="text-brand-text text-lg leading-relaxed">
               Not sure which program fits? Start an intake and we&apos;ll recommend the right
               format based on your dog&apos;s behavior profile and your schedule.
             </p>
@@ -166,7 +166,7 @@ export default function ServicesPage() {
               <Link
                 key={href}
                 href={href}
-                className="group bg-[#1A2030] border border-[#1A2030] hover:border-[#FF5E00] transition-colors duration-300 p-10 flex flex-col shadow-lg"
+                className="group surface border border-brand-line hover:border-brand-orange p-8 md:p-10 flex flex-col h-full"
                 aria-label={`Learn more about ${title}`}
               >
                 <Icon
@@ -177,21 +177,21 @@ export default function ServicesPage() {
                 <h3 className="font-oswald text-2xl uppercase tracking-widest text-white mb-4">
                   {title}
                 </h3>
-                <p className="text-[#C5C6C7] leading-relaxed mb-6 flex-grow">{body}</p>
+                <p className="text-brand-text leading-relaxed mb-6 flex-grow">{body}</p>
                 <div className="mb-6">
-                  <p className="font-oswald text-xs uppercase tracking-widest text-[#C5C6C7]/60 mb-2">
+                  <p className="font-oswald text-xs uppercase tracking-widest text-brand-text/60 mb-2">
                     Best for
                   </p>
                   <ul className="space-y-1">
                     {best.map((b) => (
-                      <li key={b} className="text-sm text-[#C5C6C7] flex items-start gap-2">
-                        <ArrowRight className="w-3 h-3 mt-1 flex-shrink-0 text-[#FF5E00]" aria-hidden="true" />
+                      <li key={b} className="text-sm text-brand-text flex items-start gap-2">
+                        <ArrowRight className="w-3 h-3 mt-1 flex-shrink-0 text-brand-orange" aria-hidden="true" />
                         {b}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <span className="font-oswald text-sm uppercase tracking-widest text-[#FF5E00] border-b border-[#FF5E00] pb-1 self-start group-hover:text-white group-hover:border-white transition-colors">
+                <span className="font-oswald text-sm uppercase tracking-widest text-brand-orange border-b border-brand-orange pb-1 self-start group-hover:text-white group-hover:border-white transition-colors">
                   Learn More →
                 </span>
               </Link>
@@ -202,19 +202,19 @@ export default function ServicesPage() {
 
       {/* ── Training Issues ───────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-b border-brand-line"
         aria-labelledby="issues-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <AlertTriangle className="w-12 h-12 text-[#FF5E00] mx-auto mb-4" aria-hidden="true" />
+            <AlertTriangle className="w-12 h-12 text-brand-orange mx-auto mb-4" aria-hidden="true" />
             <h2
               id="issues-heading"
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
             >
               Common Training Issues
             </h2>
-            <p className="text-[#C5C6C7] text-lg leading-relaxed">
+            <p className="text-brand-text text-lg leading-relaxed">
               Every problem behavior has a root cause. Click below to learn how we approach
               specific issues — and which program fits best.
             </p>
@@ -224,13 +224,13 @@ export default function ServicesPage() {
               <Link
                 key={href}
                 href={href}
-                className="group bg-[#0B0C10] border border-[#1A2030] hover:border-[#FF5E00] p-8 transition-colors duration-300 flex flex-col"
+                className="group surface border border-brand-line hover:border-brand-orange p-8 flex flex-col h-full"
               >
-                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3 group-hover:text-[#FF5E00] transition-colors">
+                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3 group-hover:text-brand-orange transition-colors">
                   {title}
                 </h3>
-                <p className="text-[#C5C6C7] text-sm leading-relaxed flex-grow">{desc}</p>
-                <span className="mt-4 font-oswald text-sm uppercase tracking-widest text-[#FF5E00]/60 group-hover:text-[#FF5E00] transition-colors">
+                <p className="text-brand-text text-sm leading-relaxed flex-grow">{desc}</p>
+                <span className="mt-4 font-oswald text-sm uppercase tracking-widest text-brand-orange group-hover:text-white transition-colors">
                   Learn More →
                 </span>
               </Link>
@@ -241,20 +241,20 @@ export default function ServicesPage() {
 
       {/* ── What Affects Cost ─────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="cost-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4 mb-8">
-            <Compass className="w-10 h-10 text-[#7C8D68] flex-shrink-0" aria-hidden="true" />
+            <Compass className="w-10 h-10 text-brand-olive flex-shrink-0" aria-hidden="true" />
             <h2
               id="cost-heading"
-              className="font-oswald text-3xl font-bold uppercase tracking-widest text-[#7C8D68]"
+              className="font-oswald text-3xl font-bold uppercase tracking-tight text-brand-olive"
             >
               What Affects the Investment
             </h2>
           </div>
-          <p className="text-[#C5C6C7] text-lg leading-relaxed mb-8">
+          <p className="text-brand-text text-lg leading-relaxed mb-8">
             We don&apos;t publish one-size-fits-all pricing because training plans are tailored to
             each dog. Factors that influence the scope of work include:
           </p>
@@ -266,13 +266,13 @@ export default function ServicesPage() {
               'Dog age, breed, and prior training history',
               'Owner consistency and availability for follow-through sessions',
             ].map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[#C5C6C7]">
-                <ArrowRight className="w-4 h-4 mt-1 flex-shrink-0 text-[#FF5E00]" aria-hidden="true" />
+              <li key={item} className="flex items-start gap-3 text-brand-text">
+                <ArrowRight className="w-4 h-4 mt-1 flex-shrink-0 text-brand-orange" aria-hidden="true" />
                 {item}
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-[#C5C6C7] text-lg leading-relaxed">
+          <p className="mt-8 text-brand-text text-lg leading-relaxed">
             The best next step is a free intake assessment. We&apos;ll evaluate the situation and
             recommend the right plan before any commitment is made.
           </p>
@@ -281,26 +281,26 @@ export default function ServicesPage() {
 
       {/* ── CTA ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-t border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-t border-brand-line"
         aria-labelledby="services-cta-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2
             id="services-cta-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest mb-4 text-[#7C8D68]"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight mb-4 text-brand-olive"
           >
             Not Sure Where to Start?
           </h2>
-          <p className="text-[#C5C6C7] text-lg mb-4">
+          <p className="text-brand-text text-lg mb-4">
             Start an intake. We&apos;ll ask the right questions, evaluate the behavior, and
             recommend the program that actually fits.
           </p>
-          <p className="text-[#C5C6C7]/60 text-sm mb-10">
+          <p className="text-brand-text/60 text-sm mb-10">
             Serving Jacksonville, Ponte Vedra, Nocatee, St. Augustine, and Nassau County.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <OpenModalButton
-              className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3"
+              className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3"
               ariaLabel="Start your free intake assessment"
             >
               Start Free Intake{' '}
@@ -308,7 +308,7 @@ export default function ServicesPage() {
             </OpenModalButton>
             <Link
               href="/contact"
-              className="font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3 border border-[#1A2030] text-[#C5C6C7] hover:border-[#FF5E00] hover:text-white transition-colors"
+              className="font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3 border border-brand-line text-brand-text hover:border-brand-orange hover:text-white transition-colors"
             >
               Contact Us
             </Link>

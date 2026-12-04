@@ -87,35 +87,35 @@ export default function SeparationAnxietyPage() {
       
       <JsonLd data={pageJsonLd} />
 <section
-        className="relative min-h-[65vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-[#FF5E00]/10 via-[#050505] to-[#050505]"
+        className="relative min-h-[65vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-brand-orange/10 via-brand-black to-brand-black"
         aria-labelledby="sa-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
         <div className="max-w-5xl mx-auto px-4 relative z-10 text-center">
-          <AlertTriangle className="w-12 h-12 text-[#FF5E00] mx-auto mb-6" aria-hidden="true" />
+          <AlertTriangle className="w-12 h-12 text-brand-orange mx-auto mb-6" aria-hidden="true" />
           <h1
             id="sa-hero-heading"
             className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tight leading-[1] mb-6 text-white drop-shadow-2xl"
           >
             Separation Anxiety Training in{' '}
-            <span className="text-[#FF5E00]">Jacksonville, FL</span>
+            <span className="text-brand-orange">Jacksonville, FL</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             Alone-time panic is not a manners problem. It is a structure and independence problem —
             and it is trainable with the right plan.
           </p>
         </div>
       </section>
 
-      <section className="py-24 bg-[#0B0C10] border-b border-[#1A2030]" aria-labelledby="sa-signs-heading">
+      <section className="py-16 md:py-24 bg-brand-dark border-b border-brand-line" aria-labelledby="sa-signs-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="sa-signs-heading" className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4">
+          <h2 id="sa-signs-heading" className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4">
             Common Signs
           </h2>
           <ul className="space-y-4 mt-8">
             {signs.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-[#C5C6C7]">
-                <CheckCircle2 className="w-5 h-5 text-[#FF5E00] flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <li key={item} className="flex items-start gap-3 text-brand-text">
+                <CheckCircle2 className="w-5 h-5 text-brand-orange flex-shrink-0 mt-0.5" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -123,25 +123,25 @@ export default function SeparationAnxietyPage() {
         </div>
       </section>
 
-      <section className="py-24 bg-[#050505] border-b border-[#1A2030]" aria-labelledby="sa-approach-heading">
+      <section className="py-16 md:py-24 bg-brand-black border-b border-brand-line" aria-labelledby="sa-approach-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="sa-approach-heading" className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-12 text-center">
+          <h2 id="sa-approach-heading" className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-12 text-center">
             How We Approach It
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             {approach.map(({ title, desc }) => (
-              <div key={title} className="bg-[#1A2030] p-8 border-l-4 border-[#FF5E00]">
+              <div key={title} className="bg-brand-panel p-8 border-l-4 border-brand-orange">
                 <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3">{title}</h3>
-                <p className="text-[#C5C6C7] leading-relaxed">{desc}</p>
+                <p className="text-brand-text leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-[#0B0C10] border-b border-[#1A2030]">
+      <section className="py-16 bg-brand-dark border-b border-brand-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="font-oswald text-3xl font-bold uppercase tracking-widest text-[#7C8D68] mb-8">
+          <h2 className="font-oswald text-3xl font-bold uppercase tracking-tight text-brand-olive mb-8">
             Programs That Help
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -150,45 +150,45 @@ export default function SeparationAnxietyPage() {
               { href: '/services/board-and-train', title: 'Board & Train', desc: 'Immersive independence building for severe cases.' },
               { href: '/services/puppy-training', title: 'Puppy Training', desc: 'Prevent alone-time issues before they start.' },
             ].map(({ href, title, desc }) => (
-              <Link key={href} href={href} className="bg-[#050505] border border-[#1A2030] hover:border-[#FF5E00] p-8 transition-colors group">
-                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-2 group-hover:text-[#FF5E00] transition-colors">{title}</h3>
-                <p className="text-[#C5C6C7] text-sm leading-relaxed">{desc}</p>
+              <Link key={href} href={href} className="bg-brand-black border border-brand-line hover:border-brand-orange p-8 transition-colors group">
+                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-2 group-hover:text-brand-orange transition-colors">{title}</h3>
+                <p className="text-brand-text text-sm leading-relaxed">{desc}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-[#050505] border-b border-[#1A2030]" aria-labelledby="sa-faq-heading">
+      <section className="py-16 md:py-24 bg-brand-black border-b border-brand-line" aria-labelledby="sa-faq-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="sa-faq-heading" className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-12 text-center">
+          <h2 id="sa-faq-heading" className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-12 text-center">
             Frequently Asked Questions
           </h2>
           <div className="space-y-2">
             {faqs.map(({ q, a }) => (
-              <details key={q} className="group bg-[#0B0C10] border border-[#1A2030] open:border-[#7C8D68] transition-colors">
-                <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-[#7C8D68] transition-colors">
+              <details key={q} className="group bg-brand-dark border border-brand-line open:border-brand-olive transition-colors">
+                <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-brand-olive transition-colors">
                   <span>{q}</span>
-                  <span className="text-[#7C8D68] font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0" aria-hidden="true">+</span>
+                  <span className="text-brand-olive font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0" aria-hidden="true">+</span>
                 </summary>
-                <div className="px-6 pb-6 text-[#C5C6C7] leading-relaxed border-t border-[#1A2030] pt-4">{a}</div>
+                <div className="px-6 pb-6 text-brand-text leading-relaxed border-t border-brand-line pt-4">{a}</div>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-24 bg-[#0B0C10] border-t border-[#1A2030]" aria-labelledby="sa-cta-heading">
+      <section className="py-16 md:py-24 bg-brand-dark border-t border-brand-line" aria-labelledby="sa-cta-heading">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 id="sa-cta-heading" className="font-oswald text-4xl font-bold uppercase tracking-widest mb-4 text-[#7C8D68]">
+          <h2 id="sa-cta-heading" className="font-oswald text-4xl font-bold uppercase tracking-tight mb-4 text-brand-olive">
             Get a Real Plan for Alone Time.
           </h2>
-          <p className="text-[#C5C6C7] text-lg mb-10">
+          <p className="text-brand-text text-lg mb-10">
             Free assessment. Call{' '}
-            <a href="tel:9044587561" className="text-[#FF5E00] hover:text-white transition-colors">(904) 458-7561</a>.
+            <a href="tel:9044587561" className="text-brand-orange hover:text-white transition-colors">(904) 458-7561</a>.
           </p>
           <OpenModalButton
-            className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
+            className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
             ariaLabel="Start separation anxiety intake"
             service="in-home"
           >

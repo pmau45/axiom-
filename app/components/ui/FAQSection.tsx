@@ -23,26 +23,24 @@ export function FAQSection({ items, title = 'Frequently Asked Questions' }: FAQS
 
   return (
     <section className="space-y-6" aria-labelledby="faq-heading">
-      {title && <h2 id="faq-heading" className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-8 text-center">{title}</h2>}
+      {title && <h2 id="faq-heading" className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-8 text-center">{title}</h2>}
 
       <div className="space-y-4">
         {items.map((item, index) => (
           <details
             key={item.question}
-            className="group border border-[#1A2030] rounded-lg bg-[#1A2030] hover:border-[#FF5E00]/50 transition-colors"
+            className={`faq-item group bg-brand-panel ${openIndex === index ? 'is-open' : ''}`}
             open={openIndex === index}
             onClick={(e) => {
               e.preventDefault();
               handleToggle(index);
             }}
           >
-            <summary className="cursor-pointer px-6 py-5 font-semibold text-white flex items-center justify-between hover:text-[#FF5E00] list-none">
+            <summary className="faq-summary">
               <span>{item.question}</span>
-              <ChevronDown className="w-5 h-5 text-[#FF5E00] transition-transform group-open:rotate-180 flex-shrink-0 ml-4" />
+              <ChevronDown className="w-5 h-5 text-brand-orange transition-transform group-open:rotate-180 shrink-0" />
             </summary>
-            <div className="px-6 pb-5 border-t border-[#1A2030] text-[#C5C6C7] leading-relaxed pt-4">
-              {item.answer}
-            </div>
+            <div className="faq-body">{item.answer}</div>
           </details>
         ))}
       </div>

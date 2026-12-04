@@ -91,9 +91,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       {/* ── Hero ──────────────────────────────────────── */}
       <ArticleHero article={article} />
       {/* ── Content ───────────────────────────────────── */}
-      <article className="py-16 md:py-24 bg-[#0B0C10]">
+      <article className="py-16 md:py-24 bg-brand-dark">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="blog-prose max-w-none text-[#C5C6C7] text-lg">
+          <div className="blog-prose max-w-none text-brand-text text-lg">
             <div dangerouslySetInnerHTML={{ __html: article.content }} />
           </div>
         </div>

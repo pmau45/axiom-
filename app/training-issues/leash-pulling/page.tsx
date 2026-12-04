@@ -105,7 +105,7 @@ export default function LeashPullingPage() {
       <JsonLd data={pageJsonLd} />
 {/* ── Hero ──────────────────────────────────────── */}
       <section
-        className="relative min-h-[65vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-[#7C8D68]/10 via-[#050505] to-[#050505]"
+        className="relative min-h-[65vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-brand-olive/10 via-brand-black to-brand-black"
         aria-labelledby="leash-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
@@ -115,9 +115,9 @@ export default function LeashPullingPage() {
             className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tight leading-[1] mb-6 text-white drop-shadow-2xl"
           >
             Leash Pulling Training in{' '}
-            <span className="text-[#7C8D68]">Jacksonville, FL</span>
+            <span className="text-brand-olive">Jacksonville, FL</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             Leash pulling is one of the most common and most correctable dog behaviors. It
             doesn&apos;t require endless treats or expensive gadgets — it requires a structured,
             consistent approach and the right handler technique.
@@ -127,20 +127,20 @@ export default function LeashPullingPage() {
 
       {/* ── Symptoms ──────────────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="leash-symptoms-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="leash-symptoms-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
           >
             Does This Sound Like Your Walk?
           </h2>
           <ul className="space-y-4 mt-8">
             {symptoms.map((symptom) => (
-              <li key={symptom} className="flex items-start gap-4 text-[#C5C6C7] text-lg">
-                <CheckCircle2 className="w-5 h-5 text-[#7C8D68] flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <li key={symptom} className="flex items-start gap-4 text-brand-text text-lg">
+                <CheckCircle2 className="w-5 h-5 text-brand-olive flex-shrink-0 mt-0.5" aria-hidden="true" />
                 {symptom}
               </li>
             ))}
@@ -150,18 +150,18 @@ export default function LeashPullingPage() {
 
       {/* ── Why It Happens ────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-b border-brand-line"
         aria-labelledby="leash-why-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2
               id="leash-why-heading"
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
             >
               Why It Keeps Happening
             </h2>
-            <p className="text-[#C5C6C7] text-lg leading-relaxed">
+            <p className="text-brand-text text-lg leading-relaxed">
               Leash pulling is a learned behavior that gets reinforced every time the dog
               gets what they want by pulling. Understanding the pattern is the first step
               to breaking it.
@@ -169,11 +169,11 @@ export default function LeashPullingPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {whyItHappens.map(({ title, desc }) => (
-              <div key={title} className="bg-[#0B0C10] border-t-4 border-[#7C8D68] p-8">
+              <div key={title} className="bg-brand-dark border-t-4 border-brand-olive p-8">
                 <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-4">
                   {title}
                 </h3>
-                <p className="text-[#C5C6C7] leading-relaxed">{desc}</p>
+                <p className="text-brand-text leading-relaxed">{desc}</p>
               </div>
             ))}
           </div>
@@ -182,17 +182,17 @@ export default function LeashPullingPage() {
 
       {/* ── Jacksonville Context ──────────────────────── */}
       <section
-        className="py-16 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 bg-brand-dark border-b border-brand-line"
         aria-labelledby="leash-jax-walks-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="leash-jax-walks-heading"
-            className="font-oswald text-3xl md:text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-6"
+            className="font-oswald text-3xl md:text-4xl font-bold uppercase tracking-tight text-brand-olive mb-6"
           >
             Leash Pulling Solutions for Jacksonville Walks
           </h2>
-          <p className="text-[#C5C6C7] text-lg leading-relaxed">
+          <p className="text-brand-text text-lg leading-relaxed">
             Jacksonville walks can shift fast from quiet neighborhood sidewalks to busy trails,
             parks, and storefronts with bikes, joggers, and other dogs passing close by. We build
             loose-leash skills that hold up outside the driveway so your dog can stay connected to
@@ -204,23 +204,23 @@ export default function LeashPullingPage() {
 
       {/* ── Process ───────────────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="leash-process-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
             <h2
               id="leash-process-heading"
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
             >
               How We Fix It
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {process.map(({ step, title, desc }) => (
-              <div key={step} className="bg-[#050505] border border-[#1A2030] p-8 flex gap-6">
+              <div key={step} className="bg-brand-black border border-brand-line p-8 flex gap-6">
                 <span
-                  className="font-oswald text-4xl font-bold text-[#7C8D68]/30 flex-shrink-0 leading-none"
+                  className="font-oswald text-4xl font-bold text-brand-olive/30 flex-shrink-0 leading-none"
                   aria-hidden="true"
                 >
                   {step}
@@ -229,7 +229,7 @@ export default function LeashPullingPage() {
                   <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3">
                     {title}
                   </h3>
-                  <p className="text-[#C5C6C7] leading-relaxed">{desc}</p>
+                  <p className="text-brand-text leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}
@@ -239,17 +239,17 @@ export default function LeashPullingPage() {
 
       {/* ── High Arousal Context ──────────────────────── */}
       <section
-        className="py-16 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 bg-brand-black border-b border-brand-line"
         aria-labelledby="leash-jax-arousal-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="leash-jax-arousal-heading"
-            className="font-oswald text-3xl md:text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-6"
+            className="font-oswald text-3xl md:text-4xl font-bold uppercase tracking-tight text-brand-olive mb-6"
           >
             Handling High Arousal at Jax Dog Parks & Beaches
           </h2>
-          <p className="text-[#C5C6C7] text-lg leading-relaxed">
+          <p className="text-brand-text text-lg leading-relaxed">
             For many dogs, leash pulling spikes around the places they find most exciting. Whether
             that is a crowded dog park, the beach access points, or a trail packed with movement,
             the real issue is often over-arousal. We teach dogs how to downshift, re-engage with
@@ -260,13 +260,13 @@ export default function LeashPullingPage() {
 
       {/* ── Related Programs ──────────────────────────── */}
       <section
-        className="py-16 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 bg-brand-black border-b border-brand-line"
         aria-labelledby="leash-programs-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="leash-programs-heading"
-            className="font-oswald text-3xl font-bold uppercase tracking-widest text-[#7C8D68] mb-8"
+            className="font-oswald text-3xl font-bold uppercase tracking-tight text-brand-olive mb-8"
           >
             Best Programs for Leash Pulling
           </h2>
@@ -279,12 +279,12 @@ export default function LeashPullingPage() {
               <Link
                 key={href}
                 href={href}
-                className="group bg-[#0B0C10] border border-[#1A2030] hover:border-[#7C8D68] p-8 transition-colors duration-300"
+                className="group bg-brand-dark border border-brand-line hover:border-brand-olive p-8 transition-colors duration-300"
               >
-                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-2 group-hover:text-[#7C8D68] transition-colors">
+                <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-2 group-hover:text-brand-olive transition-colors">
                   {title}
                 </h3>
-                <p className="text-[#C5C6C7] text-sm leading-relaxed">{desc}</p>
+                <p className="text-brand-text text-sm leading-relaxed">{desc}</p>
               </Link>
             ))}
           </div>
@@ -296,7 +296,7 @@ export default function LeashPullingPage() {
               <Link
                 key={href}
                 href={href}
-                className="font-oswald uppercase tracking-widest text-sm px-5 py-3 border border-[#1A2030] text-[#C5C6C7] hover:border-[#7C8D68] hover:text-[#7C8D68] transition-colors"
+                className="font-oswald uppercase tracking-widest text-sm px-5 py-3 border border-brand-line text-brand-text hover:border-brand-olive hover:text-brand-olive transition-colors"
               >
                 {label}
               </Link>
@@ -307,13 +307,13 @@ export default function LeashPullingPage() {
 
       {/* ── FAQ ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="leash-faq-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="leash-faq-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-12 text-center"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-12 text-center"
           >
             Frequently Asked Questions
           </h2>
@@ -327,23 +327,23 @@ export default function LeashPullingPage() {
 
       {/* ── CTA ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-t border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-t border-brand-line"
         aria-labelledby="leash-cta-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2
             id="leash-cta-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest mb-4 text-[#7C8D68]"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight mb-4 text-brand-olive"
           >
             Ready for Enjoyable Walks?
           </h2>
-          <p className="text-[#C5C6C7] text-lg mb-10">
+          <p className="text-brand-text text-lg mb-10">
             Fill out the intake form and describe what your walks look like. We&apos;ll
             reach out within 24 hours with a program recommendation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <OpenModalButton
-              className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3"
+              className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3"
               ariaLabel="Start leash pulling training intake"
               service="in-home"
             >
@@ -352,7 +352,7 @@ export default function LeashPullingPage() {
             </OpenModalButton>
             <Link
               href="/services"
-              className="font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3 border border-[#1A2030] text-[#C5C6C7] hover:border-[#FF5E00] hover:text-white transition-colors"
+              className="font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center justify-center gap-3 border border-brand-line text-brand-text hover:border-brand-orange hover:text-white transition-colors"
             >
               View All Services
             </Link>
@@ -365,17 +365,17 @@ export default function LeashPullingPage() {
 
 function FaqItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group bg-[#050505] border border-[#1A2030] open:border-[#7C8D68] transition-colors">
-      <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-[#7C8D68] transition-colors">
+    <details className="group bg-brand-black border border-brand-line open:border-brand-olive transition-colors">
+      <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-brand-olive transition-colors">
         <span>{question}</span>
         <span
-          className="text-[#7C8D68] font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0"
+          className="text-brand-olive font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0"
           aria-hidden="true"
         >
           +
         </span>
       </summary>
-      <div className="px-6 pb-6 text-[#C5C6C7] leading-relaxed border-t border-[#1A2030] pt-4">
+      <div className="px-6 pb-6 text-brand-text leading-relaxed border-t border-brand-line pt-4">
         {answer}
       </div>
     </details>

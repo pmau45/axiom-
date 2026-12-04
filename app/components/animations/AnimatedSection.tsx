@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { type ReactNode } from 'react';
 
 type Animation = 'slide-up' | 'slide-in-left' | 'slide-in-right' | 'fade-in' | 'scale-in';
@@ -43,13 +43,15 @@ export default function AnimatedSection({
   className = '',
   threshold = 0.15,
 }: AnimatedSectionProps) {
+  const reduce = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial="hidden"
+      initial={reduce ? false : 'hidden'}
       whileInView="visible"
       viewport={{ once: true, amount: threshold }}
-      transition={{ duration: 0.6, ease: 'easeOut', delay }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, ease: 'easeOut', delay }}
       variants={variants[animation]}
     >
       {children}

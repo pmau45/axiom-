@@ -34,12 +34,12 @@ export function ProgressChart() {
       {
         label: 'Behavioral Reliability',
         data: [10, 40, 30, 60, 50, 90],
-        borderColor: '#b45309',
-        backgroundColor: 'rgba(180, 83, 9, 0.1)',
+        borderColor: '#ff5e00',
+        backgroundColor: 'rgba(255, 94, 0, 0.12)',
         borderWidth: 3,
         tension: 0.3,
         fill: true,
-        pointBackgroundColor: '#b45309',
+        pointBackgroundColor: '#ff5e00',
         pointRadius: 4,
         pointHoverRadius: 6,
       },
@@ -60,10 +60,15 @@ export function ProgressChart() {
       },
     },
     scales: {
+      x: {
+        ticks: { color: '#d5d7db' },
+        grid: { color: 'rgba(49, 59, 82, 0.45)' },
+      },
       y: {
         beginAtZero: true,
         max: 100,
-        ticks: { stepSize: 25 },
+        ticks: { stepSize: 25, color: '#d5d7db' },
+        grid: { color: 'rgba(49, 59, 82, 0.7)' },
       },
     },
   };
@@ -83,9 +88,9 @@ export function QuadrantChart() {
       {
         label: 'Tool Usage %',
         data: [40, 25, 20, 15],
-        backgroundColor: 'rgba(180, 83, 9, 0.2)',
-        borderColor: '#b45309',
-        pointBackgroundColor: '#b45309',
+        backgroundColor: 'rgba(141, 157, 116, 0.22)',
+        borderColor: '#8d9d74',
+        pointBackgroundColor: '#ff5e00',
         borderWidth: 2,
         pointRadius: 4,
       },
@@ -97,11 +102,11 @@ export function QuadrantChart() {
     maintainAspectRatio: false,
     scales: {
       r: {
-        angleLines: { color: 'rgba(0,0,0,0.1)' },
-        grid: { color: 'rgba(0,0,0,0.05)' },
+        angleLines: { color: 'rgba(49, 59, 82, 0.9)' },
+        grid: { color: 'rgba(49, 59, 82, 0.7)' },
         pointLabels: {
           font: { size: 12 },
-          color: '#444',
+          color: '#d5d7db',
         },
         ticks: { display: false, max: 50, min: 0 },
       },

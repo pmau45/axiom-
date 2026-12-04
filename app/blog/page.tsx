@@ -54,14 +54,14 @@ export default function BlogPage() {
       <JsonLd data={blogJsonLd} />
       {/* ── Hero ──────────────────────────────────────── */}
       <section
-        className="relative min-h-[70vh] flex items-center justify-center pt-24 pb-24 overflow-hidden bg-gradient-to-b from-[#1A2030]/20 to-[#050505]"
+        className="relative min-h-[70vh] flex items-center justify-center pt-24 pb-24 overflow-hidden bg-gradient-to-b from-brand-panel/20 to-brand-black"
         aria-labelledby="blog-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-40 pointer-events-none z-0" aria-hidden="true" />
         <div className="max-w-5xl mx-auto px-4 relative z-10 text-center">
           <div className="inline-flex items-center justify-center mb-8 gap-2">
-            <Compass className="w-5 h-5 text-[#FF5E00]" aria-hidden="true" />
-            <p className="text-[#C5C6C7] font-bold tracking-[0.2em] uppercase text-sm">
+            <Compass className="w-5 h-5 text-brand-orange" aria-hidden="true" />
+            <p className="text-brand-text font-bold tracking-[0.2em] uppercase text-sm">
               Training Insights
             </p>
           </div>
@@ -70,9 +70,9 @@ export default function BlogPage() {
             className="font-oswald text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight leading-[0.9] mb-6 text-white drop-shadow-2xl"
           >
             Dog Training Insights for{' '}
-            <span className="text-[#FF5E00]">Jacksonville</span>
+            <span className="text-brand-orange">Jacksonville</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             Explore proven techniques, behavioral insights, and training philosophy built on structure,
             consistency, and results.
           </p>
@@ -80,7 +80,7 @@ export default function BlogPage() {
       </section>
 
       {/* ── Filter + Articles ──────────────────────────── */}
-      <section className="py-24 bg-[#0B0C10] border-b border-[#1A2030]" aria-labelledby="blog-articles-heading">
+      <section className="py-16 md:py-24 bg-brand-dark border-b border-brand-line" aria-labelledby="blog-articles-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 id="blog-articles-heading" className="sr-only">
             Training articles

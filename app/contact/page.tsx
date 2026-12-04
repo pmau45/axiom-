@@ -104,7 +104,7 @@ export default function ContactPage() {
       <JsonLd data={pageJsonLd} />
       {/* ── Hero ──────────────────────────────────────── */}
       <section
-        className="relative min-h-[50vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-b from-[#1A2030]/20 to-[#050505]"
+        className="relative min-h-[50vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-b from-brand-panel/20 to-brand-black"
         aria-labelledby="contact-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
@@ -114,9 +114,9 @@ export default function ContactPage() {
             className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tight leading-[1] mb-6 text-white drop-shadow-2xl"
           >
             Contact a Jacksonville{' '}
-            <span className="text-[#FF5E00]">Dog Trainer</span>
+            <span className="text-brand-orange">Dog Trainer</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             We&apos;ll respond within 24 hours. No automated responses, no sales pressure —
             just a real conversation about what your dog needs.
           </p>
@@ -125,7 +125,7 @@ export default function ContactPage() {
 
       {/* ── Contact Info + CTA ────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="contact-info-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,21 +134,21 @@ export default function ContactPage() {
             <div>
               <h2
                 id="contact-info-heading"
-                className="font-oswald text-3xl font-bold uppercase tracking-widest text-[#7C8D68] mb-10"
+                className="font-oswald text-3xl font-bold uppercase tracking-tight text-brand-olive mb-10"
               >
                 Get in Touch
               </h2>
               <div className="space-y-8">
                 <address className="not-italic">
                   <div className="flex items-start gap-4">
-                    <Phone className="w-6 h-6 text-[#FF5E00] flex-shrink-0 mt-1" aria-hidden="true" />
+                    <Phone className="w-6 h-6 text-brand-orange flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-oswald uppercase tracking-widest text-sm text-[#C5C6C7]/60 mb-1">
+                      <p className="font-oswald uppercase tracking-widest text-sm text-brand-text/60 mb-1">
                         Phone
                       </p>
                       <a
                         href="tel:9044587561"
-                        className="text-white text-xl font-bold hover:text-[#FF5E00] transition-colors"
+                        className="text-white text-xl font-bold hover:text-brand-orange transition-colors"
                         aria-label="Call Axiom Canine at (904) 458-7561"
                       >
                         (904) 458-7561
@@ -156,9 +156,9 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4 mt-6">
-                    <MapPin className="w-6 h-6 text-[#FF5E00] flex-shrink-0 mt-1" aria-hidden="true" />
+                    <MapPin className="w-6 h-6 text-brand-orange flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-oswald uppercase tracking-widest text-sm text-[#C5C6C7]/60 mb-1">
+                      <p className="font-oswald uppercase tracking-widest text-sm text-brand-text/60 mb-1">
                         Service Area
                       </p>
                       <ul className="space-y-1">
@@ -166,7 +166,7 @@ export default function ContactPage() {
                           <li key={label}>
                             <Link
                               href={href}
-                              className="text-white font-bold hover:text-[#FF5E00] transition-colors"
+                              className="text-white font-bold hover:text-brand-orange transition-colors"
                             >
                               {label}
                             </Link>
@@ -176,9 +176,9 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4 mt-6">
-                    <Clock className="w-6 h-6 text-[#FF5E00] flex-shrink-0 mt-1" aria-hidden="true" />
+                    <Clock className="w-6 h-6 text-brand-orange flex-shrink-0 mt-1" aria-hidden="true" />
                     <div>
-                      <p className="font-oswald uppercase tracking-widest text-sm text-[#C5C6C7]/60 mb-1">
+                      <p className="font-oswald uppercase tracking-widest text-sm text-brand-text/60 mb-1">
                         Response Time
                       </p>
                       <p className="text-white font-bold">Within 24 hours on business days</p>
@@ -189,23 +189,23 @@ export default function ContactPage() {
             </div>
 
             {/* Right: CTA */}
-            <div className="bg-[#1A2030] border border-[#1A2030] p-10">
+            <div className="bg-brand-panel border border-brand-line p-10">
               <h3 className="font-oswald text-2xl uppercase tracking-widest text-white mb-4">
                 Start the Intake
               </h3>
-              <p className="text-[#C5C6C7] leading-relaxed mb-8">
+              <p className="text-brand-text leading-relaxed mb-8">
                 The fastest way to get started is to fill out the intake form. It takes
                 two minutes and gives us everything we need to reach out with real answers —
                 not a generic price list.
               </p>
               <OpenModalButton
-                className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 w-full inline-flex items-center justify-center gap-3"
+                className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 w-full inline-flex items-center justify-center gap-3"
                 ariaLabel="Start your free intake assessment"
               >
                 Start Free Intake{' '}
                 <ArrowRight className="w-6 h-6" aria-hidden="true" />
               </OpenModalButton>
-              <p className="text-[#C5C6C7]/60 text-xs text-center mt-4">
+              <p className="text-brand-text/60 text-xs text-center mt-4">
                 No obligation. We&apos;ll recommend the right program before any commitment.
               </p>
             </div>
@@ -215,27 +215,27 @@ export default function ContactPage() {
 
       {/* ── What Happens Next ─────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-b border-brand-line"
         aria-labelledby="next-steps-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16">
-            <CheckCircle2 className="w-12 h-12 text-[#7C8D68] mx-auto mb-4" aria-hidden="true" />
+            <CheckCircle2 className="w-12 h-12 text-brand-olive mx-auto mb-4" aria-hidden="true" />
             <h2
               id="next-steps-heading"
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
             >
               What Happens After You Submit
             </h2>
-            <p className="text-[#C5C6C7] text-lg leading-relaxed">
+            <p className="text-brand-text text-lg leading-relaxed">
               We believe in transparency. Here&apos;s exactly what to expect after you reach out.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {intakeSteps.map(({ step, title, desc }) => (
-              <div key={step} className="bg-[#0B0C10] border border-[#1A2030] p-8 flex gap-6">
+              <div key={step} className="bg-brand-dark border border-brand-line p-8 flex gap-6">
                 <span
-                  className="font-oswald text-4xl font-bold text-[#FF5E00]/30 flex-shrink-0 leading-none"
+                  className="font-oswald text-4xl font-bold text-brand-orange/30 flex-shrink-0 leading-none"
                   aria-hidden="true"
                 >
                   {step}
@@ -244,7 +244,7 @@ export default function ContactPage() {
                   <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3">
                     {title}
                   </h3>
-                  <p className="text-[#C5C6C7] leading-relaxed">{desc}</p>
+                  <p className="text-brand-text leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}
@@ -254,13 +254,13 @@ export default function ContactPage() {
 
       {/* ── FAQ ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
         aria-labelledby="contact-faq-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="contact-faq-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-12 text-center"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-12 text-center"
           >
             Frequently Asked Questions
           </h2>
@@ -277,17 +277,17 @@ export default function ContactPage() {
 
 function ContactFaqItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group bg-[#050505] border border-[#1A2030] open:border-[#FF5E00] transition-colors">
-      <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-[#FF5E00] transition-colors">
+    <details className="group bg-brand-black border border-brand-line open:border-brand-orange transition-colors">
+      <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none select-none font-oswald text-lg uppercase tracking-widest text-white hover:text-brand-orange transition-colors">
         <span>{question}</span>
         <span
-          className="text-[#FF5E00] font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0"
+          className="text-brand-orange font-bold text-2xl leading-none group-open:rotate-45 transition-transform flex-shrink-0"
           aria-hidden="true"
         >
           +
         </span>
       </summary>
-      <div className="px-6 pb-6 text-[#C5C6C7] leading-relaxed border-t border-[#1A2030] pt-4">
+      <div className="px-6 pb-6 text-brand-text leading-relaxed border-t border-brand-line pt-4">
         {answer}
       </div>
     </details>

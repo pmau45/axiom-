@@ -95,13 +95,13 @@ export default function RootLayout({
         <meta name="google-site-verification" content="pUSb1v5Pfnz_tUl9PvefqSwy7VpN6g8k-C5FAS_ac9Q" />
         <JsonLd data={siteJsonLd} />
       </head>
-      <body className="font-chivo antialiased overflow-x-hidden min-h-screen bg-[#0B0C10] text-[#C5C6C7]">
+      <body className="font-chivo antialiased overflow-x-hidden min-h-screen bg-brand-dark text-brand-text">
         <GoogleTag />
 
         {/* Skip to main content for keyboard users */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-[#FF5E00] focus:text-[#050505] focus:px-4 focus:py-2 focus:font-bold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[9999] focus:bg-brand-orange focus:text-brand-black focus:px-4 focus:py-2 focus:font-bold"
         >
           Skip to main content
         </a>

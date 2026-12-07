@@ -66,8 +66,8 @@ const ICON_MAP: Record<LocationIconName, LucideIcon> = {
 };
 
 const ACCENT_HEX: Record<LocationAccent, string> = {
-  orange: '#FF5E00',
-  olive: '#7C8D68',
+  orange: 'var(--color-orange)',
+  olive: 'var(--color-olive)',
 };
 
 function renderIntro(parts: LocationIntroPart[]) {
@@ -76,7 +76,7 @@ function renderIntro(parts: LocationIntroPart[]) {
       <Link
         key={`${part.text}-${index}`}
         href={part.href}
-        className="text-[#FF5E00] hover:text-white transition-colors"
+        className="text-brand-orange hover:text-white transition-colors"
       >
         {part.text}
       </Link>
@@ -138,11 +138,11 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
   );
 
   const badgeBorder =
-    data.badge.accent === 'olive' ? 'border-[#7C8D68]/30' : 'border-[#FF5E00]/30';
+    data.badge.accent === 'olive' ? 'border-brand-olive/30' : 'border-brand-orange/30';
   const badgeIconColor =
-    data.badge.accent === 'olive' ? 'text-[#7C8D68]' : 'text-[#FF5E00]';
+    data.badge.accent === 'olive' ? 'text-brand-olive' : 'text-brand-orange';
   const headingAccentColor =
-    data.badge.accent === 'olive' ? 'text-[#7C8D68]' : 'text-[#FF5E00]';
+    data.badge.accent === 'olive' ? 'text-brand-olive' : 'text-brand-orange';
   const heroMinH = data.hero.size === 'large' ? 'min-h-[85vh]' : 'min-h-[75vh]';
   const heroHeadingSize =
     data.hero.size === 'large'
@@ -159,9 +159,9 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
         className={`relative ${heroMinH} flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden`}
         aria-labelledby={data.hero.headingId}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0B0C10] via-[#050505] to-[#1A2030]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-dark via-brand-black to-brand-panel" />
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent pointer-events-none" />
 
         <div
           className={`mx-auto px-4 relative z-10 text-center ${
@@ -169,10 +169,10 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
           }`}
         >
           <div
-            className={`inline-flex items-center gap-2 mb-6 border ${badgeBorder} px-4 py-2 bg-[#050505]/60 backdrop-blur-sm`}
+            className={`badge mb-6 border ${badgeBorder}`}
           >
             <MapPin className={`w-4 h-4 ${badgeIconColor}`} aria-hidden="true" />
-            <span className="text-[#C5C6C7] font-bold tracking-[0.2em] uppercase text-sm">
+            <span className="text-brand-text font-bold tracking-[0.2em] uppercase text-sm">
               {data.badge.label}
             </span>
           </div>
@@ -187,7 +187,7 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
           </h1>
 
           <p
-            className={`font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed ${
+            className={`font-light max-w-2xl mx-auto text-brand-text leading-relaxed ${
               data.hero.subtext ? 'mb-6 text-lg md:text-2xl max-w-3xl' : 'mb-10 text-lg md:text-xl'
             }`}
           >
@@ -195,21 +195,21 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
           </p>
 
           {data.hero.subtext && (
-            <p className="text-base md:text-lg font-light max-w-2xl mx-auto mb-12 text-[#7C8D68] leading-relaxed italic">
+            <p className="text-base md:text-lg font-light max-w-2xl mx-auto mb-12 text-brand-olive leading-relaxed italic">
               {data.hero.subtext}
             </p>
           )}
 
           <div className="flex gap-4 justify-center flex-wrap">
             <OpenModalButton
-              className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-lg md:text-xl font-bold uppercase tracking-widest px-8 md:px-10 py-4 md:py-5 inline-flex items-center gap-2 md:gap-3"
+              className="btn-rugged bg-brand-orange text-brand-black font-oswald text-lg md:text-xl font-bold uppercase tracking-widest px-8 md:px-10 py-4 md:py-5 inline-flex items-center gap-2 md:gap-3"
               ariaLabel="Request a free consultation"
             >
               Free Consultation <ArrowRight className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
             </OpenModalButton>
             <a
               href={PHONE_TEL}
-              className="btn-rugged border-2 border-[#1A2030] text-[#C5C6C7] font-oswald text-lg md:text-xl font-bold uppercase tracking-widest px-8 md:px-10 py-4 md:py-5 inline-flex items-center gap-2 md:gap-3 hover:border-[#FF5E00] hover:text-white transition-colors"
+              className="btn-rugged border-2 border-brand-line text-brand-text font-oswald text-lg md:text-xl font-bold uppercase tracking-widest px-8 md:px-10 py-4 md:py-5 inline-flex items-center gap-2 md:gap-3 hover:border-brand-orange hover:text-white transition-colors"
             >
               {data.hero.showPhoneIcon && <Phone className="w-5 h-5" aria-hidden="true" />}
               {PHONE_DISPLAY}
@@ -221,19 +221,19 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
       {/* ── Mission (hub) ─────────────────────────────── */}
       {data.mission && (
         <section
-          className="py-24 bg-[#0B0C10] border-b border-[#1A2030] relative overflow-hidden"
+          className="py-16 md:py-24 bg-brand-dark border-b border-brand-line relative overflow-hidden"
           aria-labelledby="mission-heading"
         >
           <div
-            className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#FF5E00]/5 to-transparent pointer-events-none"
+            className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-brand-orange/5 to-transparent pointer-events-none"
             aria-hidden="true"
           />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-4 mb-6">
-                  <div className="h-px w-12 bg-[#FF5E00]" aria-hidden="true" />
-                  <span className="text-[#FF5E00] font-bold tracking-[0.2em] uppercase text-sm">
+                  <div className="h-px w-12 bg-brand-orange" aria-hidden="true" />
+                  <span className="text-brand-orange font-bold tracking-[0.2em] uppercase text-sm">
                     {data.mission.eyebrow}
                   </span>
                 </div>
@@ -242,13 +242,13 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                   className="font-oswald text-5xl md:text-6xl font-bold uppercase tracking-tight leading-none text-white"
                 >
                   {data.mission.headingBefore}{' '}
-                  <span className="text-[#7C8D68]">{data.mission.headingAccent}</span>
+                  <span className="text-brand-olive">{data.mission.headingAccent}</span>
                 </h2>
               </div>
               <div className="lg:col-span-7">
-                <div className="bg-[#1A2030] p-8 md:p-12 border border-white/5 relative shadow-2xl shadow-black/50">
+                <div className="bg-brand-panel p-8 md:p-12 border border-white/5 relative shadow-2xl shadow-black/50">
                   <Heart
-                    className="absolute top-6 right-6 w-10 h-10 text-[#FF5E00]/20"
+                    className="absolute top-6 right-6 w-10 h-10 text-brand-orange/20"
                     aria-hidden="true"
                   />
                   {data.mission.paragraphs.map((p, i) => (
@@ -258,8 +258,8 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                         i === 0
                           ? 'text-xl text-white font-light leading-relaxed mb-6'
                           : i === data.mission!.paragraphs.length - 1
-                            ? 'text-[#C5C6C7] leading-relaxed'
-                            : 'text-[#C5C6C7] leading-relaxed mb-6'
+                            ? 'text-brand-text leading-relaxed'
+                            : 'text-brand-text leading-relaxed mb-6'
                       }
                     >
                       {highlightText(p.text, p.highlights)}
@@ -274,24 +274,24 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
 
       {/* ── Neighborhoods (hub) ───────────────────────── */}
       {data.neighborhoods && (
-        <section className="py-24 bg-[#050505] relative" aria-labelledby="areas-heading">
+        <section className="py-16 md:py-24 bg-brand-black relative" aria-labelledby="areas-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="h-px w-12 bg-[#7C8D68]" aria-hidden="true" />
-                <span className="text-[#7C8D68] font-bold tracking-[0.2em] uppercase text-sm">
+                <div className="h-px w-12 bg-brand-olive" aria-hidden="true" />
+                <span className="text-brand-olive font-bold tracking-[0.2em] uppercase text-sm">
                   {data.neighborhoods.eyebrow}
                 </span>
-                <div className="h-px w-12 bg-[#7C8D68]" aria-hidden="true" />
+                <div className="h-px w-12 bg-brand-olive" aria-hidden="true" />
               </div>
               <h2
                 id="areas-heading"
                 className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-tight text-white mb-4"
               >
                 {data.neighborhoods.headingBefore}{' '}
-                <span className="text-[#FF5E00]">{data.neighborhoods.headingAccent}</span>
+                <span className="text-brand-orange">{data.neighborhoods.headingAccent}</span>
               </h2>
-              <p className="text-[#C5C6C7] text-lg max-w-2xl mx-auto">
+              <p className="text-brand-text text-lg max-w-2xl mx-auto">
                 {data.neighborhoods.description}
               </p>
             </div>
@@ -300,10 +300,10 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
               {data.neighborhoods.areas.map((area) => (
                 <div
                   key={area}
-                  className="flex items-center gap-2 bg-[#1A2030]/50 border border-[#1A2030] px-4 py-3 hover:border-[#7C8D68]/50 transition-colors"
+                  className="flex items-center gap-2 bg-brand-panel/50 border border-brand-line px-4 py-3 hover:border-brand-olive/50 transition-colors"
                 >
-                  <MapPin className="w-3 h-3 text-[#7C8D68] flex-shrink-0" aria-hidden="true" />
-                  <span className="text-[#C5C6C7] text-sm">{area}</span>
+                  <MapPin className="w-3 h-3 text-brand-olive flex-shrink-0" aria-hidden="true" />
+                  <span className="text-brand-text text-sm">{area}</span>
                 </div>
               ))}
             </div>
@@ -314,16 +314,16 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                   <Link
                     key={href}
                     href={href}
-                    className="group flex items-center justify-between bg-[#1A2030] border border-[#1A2030] hover:border-[#FF5E00] p-6 transition-colors"
+                    className="group flex items-center justify-between bg-brand-panel border border-brand-line hover:border-brand-orange p-6 transition-colors"
                   >
                     <div>
-                      <h3 className="font-oswald text-lg uppercase tracking-widest text-white group-hover:text-[#FF5E00] transition-colors">
+                      <h3 className="font-oswald text-lg uppercase tracking-widest text-white group-hover:text-brand-orange transition-colors">
                         {title}
                       </h3>
-                      <p className="text-[#C5C6C7] text-sm">{description}</p>
+                      <p className="text-brand-text text-sm">{description}</p>
                     </div>
                     <ArrowRight
-                      className="w-5 h-5 text-[#FF5E00] group-hover:translate-x-1 transition-transform"
+                      className="w-5 h-5 text-brand-orange group-hover:translate-x-1 transition-transform"
                       aria-hidden="true"
                     />
                   </Link>
@@ -337,19 +337,19 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
       {/* ── Local context (satellite pages) ───────────── */}
       {data.local && (
         <section
-          className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+          className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
           aria-labelledby={data.local.headingId}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2
                 id={data.local.headingId}
-                className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+                className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
               >
                 {data.local.headingBefore}{' '}
                 <span className="text-white">{data.local.headingAccent}</span>
               </h2>
-              <p className="text-[#C5C6C7] text-lg max-w-2xl mx-auto">{data.local.description}</p>
+              <p className="text-brand-text text-lg max-w-2xl mx-auto">{data.local.description}</p>
             </div>
 
             <StaggerContainer>
@@ -360,14 +360,14 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                   return (
                     <AnimatedSection key={feature.title}>
                       <div
-                        className="bg-[#1A2030] p-8 border-l-4 h-full"
+                        className="bg-brand-panel p-8 border-l-4 h-full"
                         style={{ borderLeftColor: color }}
                       >
                         <Icon className="w-8 h-8 mb-4" style={{ color }} aria-hidden="true" />
                         <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-3">
                           {feature.title}
                         </h3>
-                        <p className="text-[#C5C6C7] leading-relaxed">{feature.body}</p>
+                        <p className="text-brand-text leading-relaxed">{feature.body}</p>
                       </div>
                     </AnimatedSection>
                   );
@@ -381,20 +381,20 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
       {/* ── About (expanded local content) ────────────── */}
       {data.about && (
         <section
-          className="py-24 bg-[#050505] border-b border-[#1A2030]"
+          className="py-16 md:py-24 bg-brand-black border-b border-brand-line"
           aria-labelledby={data.about.headingId}
         >
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2
               id={data.about.headingId}
-              className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-10 text-center"
+              className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-10 text-center"
             >
               {data.about.headingBefore}{' '}
               <span className="text-white">{data.about.headingAccent}</span>
             </h2>
             <div className="space-y-6">
               {data.about.paragraphs.map((paragraph, index) => (
-                <p key={index} className="text-[#C5C6C7] text-lg leading-relaxed">
+                <p key={index} className="text-brand-text text-lg leading-relaxed">
                   {typeof paragraph === 'string' ? paragraph : renderIntro(paragraph)}
                 </p>
               ))}
@@ -406,19 +406,19 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
       {/* ── Service area + map ────────────────────────── */}
       {data.serviceArea && (
         <section
-          className="py-24 bg-[#0B0C10] border-b border-[#1A2030]"
+          className="py-16 md:py-24 bg-brand-dark border-b border-brand-line"
           aria-labelledby={data.serviceArea.headingId}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2
                 id={data.serviceArea.headingId}
-                className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-4"
+                className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-4"
               >
                 {data.serviceArea.headingBefore}{' '}
                 <span className="text-white">{data.serviceArea.headingAccent}</span>
               </h2>
-              <p className="text-[#C5C6C7] text-lg max-w-2xl mx-auto">
+              <p className="text-brand-text text-lg max-w-2xl mx-auto">
                 {data.serviceArea.description}
               </p>
             </div>
@@ -432,16 +432,16 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                 {data.serviceArea.areas.map((area) => (
                   <div
                     key={area}
-                    className="flex items-center gap-2 bg-[#1A2030]/50 border border-[#1A2030] px-4 py-3"
+                    className="flex items-center gap-2 bg-brand-panel/50 border border-brand-line px-4 py-3"
                   >
-                    <MapPin className="w-3 h-3 text-[#FF5E00] flex-shrink-0" aria-hidden="true" />
-                    <span className="text-[#C5C6C7] text-sm">{area}</span>
+                    <MapPin className="w-3 h-3 text-brand-orange flex-shrink-0" aria-hidden="true" />
+                    <span className="text-brand-text text-sm">{area}</span>
                   </div>
                 ))}
               </div>
 
               {data.serviceArea.mapEmbedUrl && (
-                <div className="border border-[#1A2030] bg-[#050505] overflow-hidden aspect-[4/3] min-h-[280px]">
+                <div className="border border-brand-line bg-brand-black overflow-hidden aspect-[4/3] min-h-[280px]">
                   <iframe
                     title={data.serviceArea.mapTitle ?? `Map of ${data.schemaName}`}
                     src={data.serviceArea.mapEmbedUrl}
@@ -459,14 +459,14 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
 
       {/* ── Services ──────────────────────────────────── */}
       <section
-        className={`py-24 border-t border-[#1A2030] relative overflow-hidden ${
-          data.services.style === 'featured' ? 'bg-[#0B0C10]' : 'bg-[#050505]'
+        className={`py-16 md:py-24 border-t border-brand-line relative overflow-hidden ${
+          data.services.style === 'featured' ? 'bg-brand-dark' : 'bg-brand-black'
         }`}
         aria-labelledby={data.services.headingId}
       >
         {data.services.style === 'featured' && (
           <div
-            className="absolute left-0 top-0 w-1/3 h-full bg-gradient-to-r from-[#7C8D68]/5 to-transparent pointer-events-none"
+            className="absolute left-0 top-0 w-1/3 h-full bg-gradient-to-r from-brand-olive/5 to-transparent pointer-events-none"
             aria-hidden="true"
           />
         )}
@@ -475,11 +475,11 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
           {data.services.style === 'featured' ? (
             <div className="max-w-3xl mx-auto text-center mb-16">
               <div className="flex items-center justify-center gap-4 mb-6">
-                <div className="h-px w-12 bg-[#FF5E00]" aria-hidden="true" />
-                <span className="text-[#FF5E00] font-bold tracking-[0.2em] uppercase text-sm">
+                <div className="h-px w-12 bg-brand-orange" aria-hidden="true" />
+                <span className="text-brand-orange font-bold tracking-[0.2em] uppercase text-sm">
                   Programs
                 </span>
-                <div className="h-px w-12 bg-[#FF5E00]" aria-hidden="true" />
+                <div className="h-px w-12 bg-brand-orange" aria-hidden="true" />
               </div>
               <h2
                 id={data.services.headingId}
@@ -487,11 +487,11 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
               >
                 {data.services.heading}
                 {data.services.headingAccent && (
-                  <span className="text-[#7C8D68]"> {data.services.headingAccent}</span>
+                  <span className="text-brand-olive"> {data.services.headingAccent}</span>
                 )}
               </h2>
               {data.services.intro && (
-                <p className="text-[#C5C6C7] text-lg leading-relaxed">
+                <p className="text-brand-text text-lg leading-relaxed">
                   {renderIntro(data.services.intro)}
                 </p>
               )}
@@ -500,12 +500,12 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
             <>
               <h2
                 id={data.services.headingId}
-                className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#7C8D68] mb-12 text-center"
+                className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-olive mb-12 text-center"
               >
                 {data.services.heading}
               </h2>
               {data.services.intro && (
-                <p className="text-[#C5C6C7] text-lg leading-relaxed text-center max-w-4xl mx-auto mb-12">
+                <p className="text-brand-text text-lg leading-relaxed text-center max-w-4xl mx-auto mb-12">
                   {renderIntro(data.services.intro)}
                 </p>
               )}
@@ -521,14 +521,14 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                   <StaggerItem key={link.href}>
                     <Link
                       href={link.href}
-                      className="group bg-[#1A2030] border border-[#1A2030] transition-all duration-300 p-10 flex flex-col h-full shadow-lg hover:border-[color:var(--hover)]"
+                      className="group surface border border-brand-line p-8 md:p-10 flex flex-col h-full hover:border-[color:var(--hover)]"
                       style={{ ['--hover' as string]: accent }}
                     >
                       <Icon className="w-10 h-10 mb-6" style={{ color: accent }} aria-hidden="true" />
                       <h3 className="font-oswald text-2xl uppercase tracking-widest text-white mb-4">
                         {link.title}
                       </h3>
-                      <p className="text-[#C5C6C7] leading-relaxed mb-8 flex-grow">
+                      <p className="text-brand-text leading-relaxed mb-8 flex-grow">
                         {link.description}
                       </p>
                       <span
@@ -547,23 +547,23 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
               {data.services.links.map((link) => {
                 const hoverText =
                   link.hover === 'olive'
-                    ? 'group-hover:text-[#7C8D68]'
-                    : 'group-hover:text-[#FF5E00]';
+                    ? 'group-hover:text-brand-olive'
+                    : 'group-hover:text-brand-orange';
                 const hoverBorder =
-                  link.hover === 'olive' ? 'hover:border-[#7C8D68]' : 'hover:border-[#FF5E00]';
-                const ctaColor = link.hover === 'olive' ? 'text-[#7C8D68]' : 'text-[#FF5E00]';
+                  link.hover === 'olive' ? 'hover:border-brand-olive' : 'hover:border-brand-orange';
+                const ctaColor = link.hover === 'olive' ? 'text-brand-olive' : 'text-brand-orange';
                 return (
                   <Link
                     key={link.href + link.title}
                     href={link.href}
-                    className={`bg-[#1A2030] p-8 border border-[#1A2030] ${hoverBorder} transition-colors group`}
+                    className={`surface border border-brand-line p-8 ${hoverBorder} group`}
                   >
                     <h3
                       className={`font-oswald text-xl uppercase tracking-widest text-white mb-3 ${hoverText} transition-colors`}
                     >
                       {link.title}
                     </h3>
-                    <p className="text-[#C5C6C7] leading-relaxed mb-4">{link.description}</p>
+                    <p className="text-brand-text leading-relaxed mb-4">{link.description}</p>
                     <span className={`${ctaColor} font-semibold`}>
                       {link.ctaLabel ?? 'Learn more →'}
                     </span>
@@ -577,7 +577,7 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
             <div className="text-center mt-12">
               <Link
                 href="/services"
-                className="font-oswald text-lg font-bold uppercase tracking-widest px-8 py-4 inline-flex items-center gap-3 border border-[#1A2030] text-[#C5C6C7] hover:border-[#FF5E00] hover:text-white transition-colors"
+                className="font-oswald text-lg font-bold uppercase tracking-widest px-8 py-4 inline-flex items-center gap-3 border border-brand-line text-brand-text hover:border-brand-orange hover:text-white transition-colors"
               >
                 View All Services &amp; Programs
               </Link>
@@ -588,7 +588,7 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
 
       {/* ── Why choose (hub) ──────────────────────────── */}
       {data.whyChoose && (
-        <section className="py-24 bg-[#050505] relative" aria-labelledby="why-heading">
+        <section className="py-16 md:py-24 bg-brand-black relative" aria-labelledby="why-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2
@@ -596,17 +596,17 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
                 className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-tight text-white mb-4"
               >
                 {data.whyChoose.headingBefore}{' '}
-                <span className="text-[#7C8D68]">{data.whyChoose.headingAccent}</span>
+                <span className="text-brand-olive">{data.whyChoose.headingAccent}</span>
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {data.whyChoose.items.map((item) => (
                 <AnimatedSection key={item.title}>
-                  <div className="bg-[#1A2030] p-8 border-t-4 border-[#1A2030] hover:border-[#FF5E00] transition-colors h-full">
+                  <div className="surface border border-brand-line p-8 border-t-4 border-t-brand-olive hover:border-t-brand-orange h-full">
                     <h3 className="font-oswald text-xl uppercase tracking-widest text-white mb-4">
                       {item.title}
                     </h3>
-                    <p className="text-[#C5C6C7] leading-relaxed text-sm">{item.body}</p>
+                    <p className="text-brand-text leading-relaxed text-sm">{item.body}</p>
                   </div>
                 </AnimatedSection>
               ))}
@@ -616,7 +616,7 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
       )}
 
       {/* ── FAQ ───────────────────────────────────────── */}
-      <section className="py-24 bg-[#0B0C10] border-t border-[#1A2030]">
+      <section className="py-16 md:py-24 bg-brand-dark border-t border-brand-line">
         <div className="max-w-4xl mx-auto px-4">
           <FAQSection items={data.faqs} title={data.faqTitle} />
         </div>
@@ -624,12 +624,12 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
 
       {/* ── CTA ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-t border-[#1A2030] relative overflow-hidden"
+        className="py-16 md:py-24 bg-brand-black border-t border-brand-line relative overflow-hidden"
         aria-labelledby={data.cta.headingId}
       >
         {data.hero.size === 'large' && (
           <div
-            className="absolute inset-0 bg-gradient-to-br from-[#FF5E00]/5 via-transparent to-[#7C8D68]/5 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-br from-brand-orange/5 via-transparent to-brand-olive/5 pointer-events-none"
             aria-hidden="true"
           />
         )}
@@ -639,24 +639,24 @@ export default function LocationPage({ data }: { data: LocationPageData }) {
             className={`font-oswald font-bold uppercase tracking-widest mb-4 ${
               data.cta.headingAccent
                 ? 'text-4xl md:text-5xl tracking-tight text-white'
-                : 'text-4xl text-[#7C8D68]'
+                : 'text-4xl text-brand-olive'
             }`}
           >
             {data.cta.headingBefore}
             {data.cta.headingAccent && (
-              <span className="text-[#FF5E00]">{data.cta.headingAccent}</span>
+              <span className="text-brand-orange">{data.cta.headingAccent}</span>
             )}
           </h2>
           <p
-            className={`text-[#C5C6C7] text-lg ${data.cta.note ? 'mb-6 max-w-2xl mx-auto' : 'mb-10'}`}
+            className={`text-brand-text text-lg ${data.cta.note ? 'mb-6 max-w-2xl mx-auto' : 'mb-10'}`}
           >
             {data.cta.description}
           </p>
           {data.cta.note && (
-            <p className="text-[#7C8D68] text-sm mb-10 tracking-wide uppercase">{data.cta.note}</p>
+            <p className="text-brand-olive text-sm mb-10 tracking-wide uppercase">{data.cta.note}</p>
           )}
           <OpenModalButton
-            className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
+            className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
             ariaLabel="Open free assessment form"
           >
             {ctaButtonLabel} <ArrowRight className="w-6 h-6" aria-hidden="true" />

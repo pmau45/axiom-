@@ -216,11 +216,7 @@ export default function IntakeModal({
   };
 
   const inputClasses = (field: keyof FormErrors) =>
-    `w-full bg-[#0B0C10] border px-5 py-4 text-white focus:outline-none focus:ring-1 transition-colors ${
-      errors[field] && touched[field]
-        ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-        : 'border-[#1A2030] focus:border-[#FF5E00] focus:ring-[#FF5E00]'
-    }`;
+    `field ${errors[field] && touched[field] ? 'field-invalid' : ''}`;
 
   return (
     <div
@@ -231,7 +227,7 @@ export default function IntakeModal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#050505]/90 backdrop-blur-sm"
+        className="fixed inset-0 bg-brand-black/90 backdrop-blur-sm"
         onClick={handleClose}
         aria-hidden="true"
       />
@@ -239,58 +235,48 @@ export default function IntakeModal({
       {/* Modal Panel */}
       <div
         ref={modalRef}
-        className="relative z-10 w-full max-w-2xl bg-[#050505] border border-[#1A2030] shadow-2xl my-8"
+        className="relative z-10 w-full max-w-2xl bg-brand-black border border-brand-line border-t-4 border-t-brand-orange shadow-card my-8"
       >
-        {/* Corner Accents */}
-        <div
-          className="absolute top-0 left-0 w-12 h-12 border-t-4 border-l-4 border-[#FF5E00] -translate-x-2 -translate-y-2"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute bottom-0 right-0 w-12 h-12 border-b-4 border-r-4 border-[#FF5E00] translate-x-2 translate-y-2"
-          aria-hidden="true"
-        />
-
         {/* Close Button */}
         <button
           ref={closeButtonRef}
           onClick={handleClose}
-          className="absolute top-4 right-4 text-[#C5C6C7] hover:text-white p-2 z-20"
+          className="absolute top-4 right-4 text-brand-text hover:text-white p-2 z-20"
           aria-label="Close form"
         >
           <X className="w-6 h-6" aria-hidden="true" />
         </button>
 
-        <div className="p-8 md:p-14 relative">
+        <div className="p-6 md:p-10 relative">
           {submitted ? (
             <div className="text-center py-12">
-              <CheckCircle2 className="w-16 h-16 text-[#7C8D68] mx-auto mb-6" aria-hidden="true" />
+              <CheckCircle2 className="w-16 h-16 text-brand-olive mx-auto mb-6" aria-hidden="true" />
               <h2
                 id="modal-title"
-                className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-widest mb-4 text-[#7C8D68]"
+                className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-tight mb-4 text-brand-olive"
               >
                 Got It!
               </h2>
-              <p className="text-[#C5C6C7] text-lg max-w-md mx-auto mb-8">
+              <p className="text-brand-text text-lg max-w-md mx-auto mb-8">
                 We&apos;ll reach out within 24 hours. Talk soon.
               </p>
               <button
                 onClick={handleClose}
-                className="btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest py-4 px-10 hover:bg-[#CC4B00] transition-colors"
+                className="btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest py-4 px-10 hover:bg-brand-orange-deep transition-colors"
               >
                 Close
               </button>
             </div>
           ) : (
           <>
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2
               id="modal-title"
-              className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-widest mb-4 text-[#7C8D68]"
+              className="font-oswald text-4xl md:text-5xl font-bold uppercase tracking-tight mb-4 text-brand-olive"
             >
               Let&apos;s Get to Work
             </h2>
-            <p className="text-[#C5C6C7] text-lg max-w-2xl mx-auto">
+            <p className="text-brand-text text-lg max-w-2xl mx-auto">
               {selectedServiceLabel
                 ? `You're reaching out about ${selectedServiceLabel}. We'll follow up within 24 hours.`
                 : "Fill out the form and we'll reach out within 24 hours."}
@@ -331,7 +317,7 @@ export default function IntakeModal({
                   <div className="space-y-2">
                     <label
                       htmlFor="intake-name"
-                      className="font-oswald uppercase text-sm tracking-widest text-[#C5C6C7] block"
+                      className="font-oswald uppercase text-sm tracking-widest text-brand-text block"
                     >
                       Your Name <span aria-hidden="true">*</span>
                       <span className="sr-only">(required)</span>
@@ -362,7 +348,7 @@ export default function IntakeModal({
                   <div className="space-y-2">
                     <label
                       htmlFor="intake-phone"
-                      className="font-oswald uppercase text-sm tracking-widest text-[#C5C6C7] block"
+                      className="font-oswald uppercase text-sm tracking-widest text-brand-text block"
                     >
                       Phone Number <span aria-hidden="true">*</span>
                       <span className="sr-only">(required)</span>
@@ -393,10 +379,10 @@ export default function IntakeModal({
                   <div className="col-span-1 md:col-span-2 space-y-2">
                     <label
                       htmlFor="intake-dog-name"
-                      className="font-oswald uppercase text-sm tracking-widest text-[#C5C6C7] block"
+                      className="font-oswald uppercase text-sm tracking-widest text-brand-text block"
                     >
                       Dog&apos;s Name{' '}
-                      <span className="text-[#C5C6C7]/40 text-xs normal-case tracking-normal">
+                      <span className="text-brand-text/40 text-xs normal-case tracking-normal">
                         (optional)
                       </span>
                     </label>
@@ -406,7 +392,7 @@ export default function IntakeModal({
                       name="dog_name"
                       value={values.dog_name}
                       onChange={handleChange}
-                      className="w-full bg-[#0B0C10] border border-[#1A2030] px-5 py-4 text-white focus:outline-none focus:ring-1 focus:border-[#FF5E00] focus:ring-[#FF5E00] transition-colors"
+                      className="field"
                       placeholder="e.g. Zeus, Bella..."
                       autoComplete="off"
                     />
@@ -417,7 +403,7 @@ export default function IntakeModal({
                 <div className="space-y-2">
                   <label
                     htmlFor="intake-service"
-                    className="font-oswald uppercase text-sm tracking-widest text-[#C5C6C7] block"
+                    className="font-oswald uppercase text-sm tracking-widest text-brand-text block"
                   >
                     How Can We Help? <span aria-hidden="true">*</span>
                     <span className="sr-only">(required)</span>
@@ -429,7 +415,7 @@ export default function IntakeModal({
                     value={values.service}
                     onChange={handleChange}
                     onBlur={handleBlur}
-                    className={`${inputClasses('service')} appearance-none`}
+                    className={inputClasses('service')}
                     aria-required="true"
                     aria-invalid={!!(errors.service && touched.service)}
                     aria-describedby={errors.service && touched.service ? 'service-error' : undefined}
@@ -454,7 +440,7 @@ export default function IntakeModal({
                 <div className="space-y-2 pt-2">
                   <label
                     htmlFor="intake-message"
-                    className="font-oswald uppercase text-sm tracking-widest text-[#C5C6C7] block"
+                    className="font-oswald uppercase text-sm tracking-widest text-brand-text block"
                   >
                     What&apos;s Going On? <span aria-hidden="true">*</span>
                     <span className="sr-only">(required)</span>
@@ -489,7 +475,7 @@ export default function IntakeModal({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full btn-rugged bg-[#FF5E00] text-[#050505] font-oswald text-xl font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 mt-8 hover:bg-[#CC4B00] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full btn-rugged bg-brand-orange text-brand-black font-oswald text-xl font-bold uppercase tracking-widest py-5 flex items-center justify-center gap-3 mt-8 hover:bg-brand-orange-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? 'Sending...' : 'Send Information'}
                   {!submitting && <Send className="w-5 h-5" aria-hidden="true" />}

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ReactNode } from 'react';
 
 interface BlogGridProps {
@@ -8,6 +8,7 @@ interface BlogGridProps {
 }
 
 export default function BlogGrid({ children }: BlogGridProps) {
+  const reduce = useReducedMotion();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -33,8 +34,8 @@ export default function BlogGrid({ children }: BlogGridProps) {
 
   return (
     <motion.div
-      variants={containerVariants}
-      initial="hidden"
+      variants={reduce ? undefined : containerVariants}
+      initial={reduce ? false : 'hidden'}
       animate="visible"
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
     >

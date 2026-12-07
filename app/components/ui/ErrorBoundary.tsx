@@ -33,19 +33,19 @@ export default class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div
-          className="min-h-screen flex items-center justify-center bg-[#0B0C10] text-[#C5C6C7] p-8 text-center"
+          className="min-h-screen flex items-center justify-center bg-brand-dark text-brand-text p-8 text-center"
           role="alert"
         >
           <div>
-            <h2 className="font-oswald text-3xl uppercase tracking-widest text-[#FF5E00] mb-4">
+            <h2 className="font-oswald text-3xl uppercase tracking-tight text-brand-orange mb-4">
               Something Went Wrong
             </h2>
-            <p className="text-[#C5C6C7] mb-8 max-w-md mx-auto">
+            <p className="text-brand-text mb-8 max-w-md mx-auto">
               We&apos;re sorry for the inconvenience. Please refresh the page or call us directly.
             </p>
             <a
               href="tel:9044587561"
-              className="font-oswald uppercase tracking-widest text-[#FF5E00] border border-[#FF5E00] px-6 py-3 hover:bg-[#FF5E00] hover:text-[#050505] transition-colors inline-block"
+              className="font-oswald uppercase tracking-widest text-brand-orange border border-brand-orange px-6 py-3 hover:bg-brand-orange hover:text-brand-black transition-colors inline-block"
               aria-label="Call Axiom Canine at (904) 458-7561"
             >
               (904) 458-7561

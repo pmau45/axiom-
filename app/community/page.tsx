@@ -39,7 +39,7 @@ export default function CommunityPage() {
       <JsonLd data={communityJsonLd} />
       {/* ── Hero ──────────────────────────────────────── */}
       <section
-        className="relative min-h-[70vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-[#5B8FA8]/10 via-[#050505] to-[#050505]"
+        className="relative min-h-[70vh] flex items-center justify-center pt-20 clip-slant pb-24 overflow-hidden bg-gradient-to-br from-brand-blue/10 via-brand-black to-brand-black"
         aria-labelledby="community-hero-heading"
       >
         <div className="absolute inset-0 bg-texture opacity-30 pointer-events-none z-0" aria-hidden="true" />
@@ -49,9 +49,9 @@ export default function CommunityPage() {
             className="font-oswald text-5xl md:text-7xl font-bold uppercase tracking-tight leading-[1] mb-6 text-white drop-shadow-2xl"
           >
             Free Rescue Dog Support in{' '}
-            <span className="text-[#5B8FA8]">Jacksonville</span>
+            <span className="text-brand-blue">Jacksonville</span>
           </h1>
-          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-[#C5C6C7] leading-relaxed">
+          <p className="text-lg md:text-xl font-light max-w-2xl mx-auto text-brand-text leading-relaxed">
             Some problems just need the right guidance. Axiom Cares exists for the owners who need
             help the most. No judgment, no pressure, no bill.
           </p>
@@ -60,17 +60,17 @@ export default function CommunityPage() {
 
       {/* ── First-person ──────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] border-b border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black border-b border-brand-line"
         aria-labelledby="cares-about-heading"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
             id="cares-about-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest text-[#5B8FA8] mb-10 text-center"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight text-brand-blue mb-10 text-center"
           >
             Why I Built Axiom Cares
           </h2>
-          <div className="space-y-6 text-[#C5C6C7] text-lg leading-relaxed">
+          <div className="space-y-6 text-brand-text text-lg leading-relaxed">
             <p>
               I started Axiom Cares because I kept meeting people at the worst moment. You just
               brought a rescue home and nothing looks like the adoption photos. Or you have lived
@@ -119,7 +119,7 @@ export default function CommunityPage() {
 
       {/* ── Programs ──────────────────────────────────── */}
       <section
-        className="py-24 bg-[#0B0C10] border-b border-[#1A2030] relative"
+        className="py-16 md:py-24 bg-brand-dark border-b border-brand-line relative"
         aria-labelledby="programs-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -128,31 +128,31 @@ export default function CommunityPage() {
           </h2>
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
             <StaggerItem>
-              <div className="bg-[#1A2030] p-10 border-t-4 border-[#5B8FA8] shadow-lg h-full">
-                <Heart className="w-12 h-12 text-[#5B8FA8] mb-6" aria-hidden="true" />
+              <div className="bg-brand-panel p-10 border-t-4 border-brand-blue shadow-lg h-full">
+                <Heart className="w-12 h-12 text-brand-blue mb-6" aria-hidden="true" />
                 <h3 className="font-oswald text-2xl uppercase tracking-widest text-white mb-4">
                   Rescue Ready
                 </h3>
-                <p className="text-[#C5C6C7] leading-relaxed mb-6">
+                <p className="text-brand-text leading-relaxed mb-6">
                   If you are adopting or you just brought a rescue home, I will come to you. Free
                   in-home visit. No strings attached.
                 </p>
-                <p className="text-[#E8D5B7] text-sm font-bold uppercase tracking-widest">
+                <p className="text-brand-cream text-sm font-bold uppercase tracking-widest">
                   Free In-Home Visit · Jacksonville Area
                 </p>
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="bg-[#1A2030] p-10 border-t-4 border-[#FF5E00] shadow-lg h-full">
-                <Shield className="w-12 h-12 text-[#FF5E00] mb-6" aria-hidden="true" />
+              <div className="bg-brand-panel p-10 border-t-4 border-brand-orange shadow-lg h-full">
+                <Shield className="w-12 h-12 text-brand-orange mb-6" aria-hidden="true" />
                 <h3 className="font-oswald text-2xl uppercase tracking-widest text-white mb-4">
                   Before You Let Go
                 </h3>
-                <p className="text-[#C5C6C7] leading-relaxed mb-6">
+                <p className="text-brand-text leading-relaxed mb-6">
                   If you are considering rehoming or surrendering, reach out. I will give you a
                   real, honest plan at my expense.
                 </p>
-                <p className="text-[#E8D5B7] text-sm font-bold uppercase tracking-widest">
+                <p className="text-brand-cream text-sm font-bold uppercase tracking-widest">
                   Free Assessment · All Options On The Table
                 </p>
               </div>
@@ -163,21 +163,21 @@ export default function CommunityPage() {
 
       {/* ── CTA ───────────────────────────────────────── */}
       <section
-        className="py-24 bg-[#050505] relative border-t border-[#1A2030]"
+        className="py-16 md:py-24 bg-brand-black relative border-t border-brand-line"
         aria-labelledby="community-cta-heading"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2
             id="community-cta-heading"
-            className="font-oswald text-4xl font-bold uppercase tracking-widest mb-4 text-[#E8D5B7]"
+            className="font-oswald text-4xl font-bold uppercase tracking-tight mb-4 text-brand-cream"
           >
             Reach Out. No Judgment.
           </h2>
-          <p className="text-[#C5C6C7] text-lg mb-10">
+          <p className="text-brand-text text-lg mb-10">
             We&apos;ll figure it out together. Fill out the form or call us directly.
           </p>
           <OpenModalButton
-            className="btn-rugged btn-rugged-trust bg-[#5B8FA8] text-white font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
+            className="btn-rugged btn-rugged-trust bg-brand-blue text-white font-oswald text-xl font-bold uppercase tracking-widest px-10 py-5 inline-flex items-center gap-3"
             ariaLabel="Send Axiom Cares a message"
             service="rescue"
           >

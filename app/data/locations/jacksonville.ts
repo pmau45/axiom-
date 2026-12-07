@@ -51,7 +51,7 @@ export const jacksonville: LocationPageData = {
       {
         text: 'Too many dogs are surrendered, rehomed, or euthanized because of behavioral issues that could have been resolved with the right guidance.',
         highlights: [
-          { match: 'could have been resolved', className: 'text-[#FF5E00] font-medium' },
+          { match: 'could have been resolved', className: 'text-brand-orange font-medium' },
         ],
       },
       {
@@ -60,7 +60,7 @@ export const jacksonville: LocationPageData = {
       {
         text: 'Through our Axiom Cares program, we even provide free in-home support for newly adopted and rescued dogs. No judgment. No pressure. No bill. Just help.',
         highlights: [
-          { match: 'Axiom Cares', className: 'text-[#7C8D68] font-medium' },
+          { match: 'Axiom Cares', className: 'text-brand-olive font-medium' },
           { match: 'free in-home support', className: 'text-white' },
         ],
       },

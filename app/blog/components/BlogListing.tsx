@@ -32,8 +32,8 @@ function BlogListingInner({
           href="/blog"
           className={`px-4 py-2 text-sm font-oswald uppercase tracking-widest transition-all duration-300 ${
             !activeCategory
-              ? 'text-white bg-[#1A2030] border-2 border-[#FF5E00]'
-              : 'text-[#C5C6C7] border border-[#1A2030] hover:border-[#FF5E00] hover:text-[#FF5E00]'
+              ? 'text-white bg-brand-panel border-2 border-brand-orange'
+              : 'text-brand-text border border-brand-line hover:border-brand-orange hover:text-brand-orange'
           }`}
           aria-current={!activeCategory ? 'page' : undefined}
         >
@@ -47,8 +47,8 @@ function BlogListingInner({
               href={`/blog?category=${encodeURIComponent(category)}`}
               className={`px-4 py-2 text-sm font-oswald uppercase tracking-widest transition-all duration-300 ${
                 isActive
-                  ? 'text-white bg-[#1A2030] border-2 border-[#FF5E00]'
-                  : 'text-[#C5C6C7] border border-[#1A2030] hover:border-[#FF5E00] hover:text-[#FF5E00]'
+                  ? 'text-white bg-brand-panel border-2 border-brand-orange'
+                  : 'text-brand-text border border-brand-line hover:border-brand-orange hover:text-brand-orange'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
@@ -65,8 +65,8 @@ function BlogListingInner({
           ))}
         </BlogGrid>
       ) : (
-        <div className="text-center py-24">
-          <p className="text-[#C5C6C7] text-lg">
+        <div className="text-center py-16 md:py-24">
+          <p className="text-brand-text text-lg">
             {activeCategory
               ? `No articles in “${activeCategory}” yet. Check back soon.`
               : 'Articles coming soon. Check back for expert training insights.'}
